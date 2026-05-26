@@ -5,6 +5,7 @@ import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
+import androidx.glance.appwidget.appWidgetBackground
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
 import androidx.glance.layout.Alignment
@@ -22,31 +23,23 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/**
- * Receiver necessary to dispatch widget update intents to the Jetpack Glance Widget.
- */
 class NeuralHealthWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = NeuralHealthWidget()
 }
 
-/**
- * The Jetpack Glance Widget implementation mapping the Neural Expression UI to the homescreen.
- */
 class NeuralHealthWidget : GlanceAppWidget() {
     
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        // Asynchronously fetch steps from Health Connect API
         val manager = HealthConnectManager(context)
         val steps = manager.readDailySteps()
 
         provideContent {
-            // Neural Expressive Widget: Uses clean whitespace, isolated typography, and floats on the homescreen.
-            // Android 12+ dynamically rounds these boxes to match system pill geometries.
             Box(
                 modifier = GlanceModifier
                     .fillMaxSize()
-                    .background(ColorProvider(Color(0xFFF8FAFC))) // Soft tinted white
-                    .padding(24.dp)
+                    .appWidgetBackground() // FIX: This adds the system pill-shaped rounding!
+                    .background(ColorProvider(Color(0xFFF8FAFC)))
+                    .padding(16.dp)
             ) {
                 Column(
                     modifier = GlanceModifier.fillMaxSize(),
@@ -58,8 +51,33 @@ class NeuralHealthWidget : GlanceAppWidget() {
                         style = TextStyle(
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
-                            color = ColorProvider(Color(0xFF1A73E8)) // Google Blue accent
+                            color = ColorProvider(Color(0xFF1A73E8))
                         )
+                    )
+                    Spacer(modifier = GlanceModifier.height(4.dp))
+                    
+                    Text(
+                        text = String.format("%,d", steps),
+                        style = TextStyle(
+                            fontSize = 42.sp,
+                            fontWeight = FontWeight.Black,
+                            color = ColorProvider(Color(0xFF1E1E1E))
+                        )
+                    )
+                    
+                    Text(
+                        text = "STEPS",
+                        style = TextStyle(
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = ColorProvider(Color(0xFF757575))
+                        )
+                    )
+                }
+            }
+        }
+    }
+}
                     )
                     Spacer(modifier = GlanceModifier.height(8.dp))
                     
