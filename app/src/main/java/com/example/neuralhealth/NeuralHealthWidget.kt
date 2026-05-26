@@ -60,56 +60,15 @@ class NeuralHealthWidget : GlanceAppWidget() {
                         text = String.format("%,d", steps),
                         style = TextStyle(
                             fontSize = 42.sp,
-                            fontWeight = FontWeight.Bold, // FIX: Glance only supports Bold
-                            color = ColorProvider(Color(0xFF1E1E1E))
-                        )
-                    )
-                    
-                    Text(
-                        text = "STEPS",
-                        style = TextStyle(
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = ColorProvider(Color(0xFF757575))
-                        )
-                    )
-                }
-            }
-        }
-    }
-}
-                    
-                    Text(
-                        text = "STEPS",
-                        style = TextStyle(
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = ColorProvider(Color(0xFF757575))
-                        )
-                    )
-                }
-            }
-        }
-    }
-}
-                    )
-                    Spacer(modifier = GlanceModifier.height(8.dp))
-                    
-                    // Massive, editorial numbers standard in the Neural UI update
-                    Text(
-                        text = String.format("%,d", steps),
-                        style = TextStyle(
-                            fontSize = 42.sp,
                             fontWeight = FontWeight.Bold,
                             color = ColorProvider(Color(0xFF1E1E1E))
                         )
                     )
                     
-                    Spacer(modifier = GlanceModifier.height(2.dp))
                     Text(
                         text = "STEPS",
                         style = TextStyle(
-                            fontSize = 14.sp,
+                            fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,
                             color = ColorProvider(Color(0xFF757575))
                         )
