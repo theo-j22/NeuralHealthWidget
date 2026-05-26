@@ -37,7 +37,7 @@ class NeuralHealthWidget : GlanceAppWidget() {
             Box(
                 modifier = GlanceModifier
                     .fillMaxSize()
-                    .appWidgetBackground() // FIX: This adds the system pill-shaped rounding!
+                    .appWidgetBackground() 
                     .background(ColorProvider(Color(0xFFF8FAFC)))
                     .padding(16.dp)
             ) {
@@ -60,10 +60,24 @@ class NeuralHealthWidget : GlanceAppWidget() {
                         text = String.format("%,d", steps),
                         style = TextStyle(
                             fontSize = 42.sp,
-                            fontWeight = FontWeight.Black,
+                            fontWeight = FontWeight.Bold, // FIX: Glance only supports Bold
                             color = ColorProvider(Color(0xFF1E1E1E))
                         )
                     )
+                    
+                    Text(
+                        text = "STEPS",
+                        style = TextStyle(
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = ColorProvider(Color(0xFF757575))
+                        )
+                    )
+                }
+            }
+        }
+    }
+}
                     
                     Text(
                         text = "STEPS",
