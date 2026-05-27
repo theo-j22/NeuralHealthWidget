@@ -16,6 +16,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -86,7 +87,7 @@ fun NeuralExpressiveUI(isGranted: Boolean, onRequestPermissions: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Brush.linearGradient(listOf(color1, color2)))
+            .drawBehind { drawRect(Brush.linearGradient(listOf(color1, color2))) }
     ) {
         // systemBarsPadding() keeps the text safe from the camera notch and swipe bar
         Column(modifier = Modifier
