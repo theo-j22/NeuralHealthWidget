@@ -43,8 +43,8 @@ class MainActivity : ComponentActivity() {
                 return@setContent
             }
 
-            val healthConnectClient = HealthConnectClient.getOrCreate(this)
-            val permissions = setOf(HealthPermission.getReadPermission(StepsRecord::class))
+            val healthConnectClient = remember { HealthConnectClient.getOrCreate(this) }
+            val permissions = remember { setOf(HealthPermission.getReadPermission(StepsRecord::class)) }
             var isGranted by remember { mutableStateOf(false) }
 
             val requestPermissionLauncher = rememberLauncherForActivityResult(
